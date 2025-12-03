@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .btn-login {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-create {
+            background-color: #2196F3;
+            color: white;
+        }
+        .alert {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .alert-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Bank Login</h2>
+        {% if error %}
+        <div class="alert alert-error">
+            {{ error }}
+        </div>
+        {% endif %}
+        {% if display_otp %}
+        <h3 style="color: blue;">Your OTP is: {{ display_otp }}</h3>
+    {% endif %}
+        <form action="{{url_for('request_otp')}}" method="POST" id="loginForm">
+            <div class="form-group">
+                <label for="mob">Mobile No:</label>
+                <input type="text" id="mob" name="mob" required pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number">
+            </div>
+            <button type="submit" class="btn btn-login">Request OTP</button>
+        </form>
+
+        <form action="{{url_for('verify_otp')}}" method="POST" id="otpForm" style="display: none;">
+            <div class="form-group">
+                <label for="otp">Enter OTP:</label>
+                <input type="text" id="otp" name="otp" required pattern="[0-9]{4}" title="Please enter the 4-digit OTP">
+                <input type="hidden" id="mob_verify" name="mob">
+            </div>
+            <button type="submit" class="btn btn-login">Verify OTP</button>
+        </form>
+
+        <form action="{{url_for('index')}}">
+            <input type="submit" value="Create Account" class="btn btn-create">
+        </form>
+        <form action="{{url_for('admin_login')}}">
+            <input type="submit" value="Emp-Login" class="btn btn-create">
+        </form>
+    </div>
+   
+    <script>
+            {% if show_otp_form %}
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('otpForm').style.display = 'block';
+                document.getElementById('mob_verify').value = '{{ mobile }}';
+            {% endif %}
+        </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .logout-btn { display: inline-block; padding: 10px 15px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        .total-count { margin-bottom: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Administrator Panel</h1>
+    
+    <p>Logged in as Employee ID: <strong>{{ emp_id }}</strong></p>
+    <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+    
+    <h2>All Customer Accounts</h2>
+    
+    <div class="total-count">Total Accounts: {{ accounts | length }}</div>
+
+    {% if accounts %}
+    <table>
+        <thead>
+            <tr>
+                <th>Account No.</th>
+                <th>Mobile No.</th>
+                <th>Name</th>
+                <th>Balance</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+            <tr>
+                <td>{{ account.acc_no }}</td>
+                <td>{{ account.mob_no }}</td>
+                <td>{{ account.name }}</td>
+                <td>₹ {{ account.balance }}</td>
+                <td>
+                    <a href="#" style="color: blue; text-decoration: none;">View/Manage</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No customer accounts found in the database.</p>
+    {% endif %}
+
+</body>
+</html>

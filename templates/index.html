@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>create</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h2>Create ATM Account</h2>
+    <form action="/create" method="POST">
+        Mobile No: <input type="text" name="mob_no"><br><br>
+        Name: <input type="text" name="name"><br><br>
+        Initial Balance: <input type="number" name="balance"><br><br>
+        <button type="submit">Create Account</button>
+    </form>
+    </div>
+</body>
+</html>
